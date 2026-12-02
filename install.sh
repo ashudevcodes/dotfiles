@@ -50,7 +50,7 @@ main(){
       curl -sS https://starship.rs/install.sh | sh -s -- --yes
     fi
 
-    if ["$ID" = "arch"] then
+    if ["$ID" = "arch"]; then
       sudo pacman -S eza neovim tmux fzf cowsay starship stow
     fi
   fi
