@@ -51,17 +51,18 @@ check_contrast = true
 # zathura = { template = 'zathura', target = '~/.config/zathura/zathurarc' }
 
 rofi = { template = 'rofi-colors.rasi', target = '~/.cache/wallust/generated/rofi.rasi' }
-gtk3 = { template = 'gtk-colors.css', target = '~/.cache/wallust/generated/gtk3.css' }
-gtk4 = { template = 'gtk-colors.css', target = '~/.cache/wallust/generated/gtk4.css' }
+gtk3 = { template = 'gtk-colors.css', target = '~/.config/gtk-3.0/gtk3.css' }
+gtk4 = { template = 'gtk-colors.css', target = '~/.config/gtk-4.0/gtk4.css' }
 mako = { template = 'mako-colors', target = '~/.cache/wallust/generated/mako' }
 foot = { template = 'foot-colors.ini', target = '~/.cache/wallust/generated/foot.ini' }
 kitty = { template = 'kitty-colors.conf', target = '~/.cache/wallust/generated/kitty.conf' }
 qt-colors = { template = 'qt-colors.conf', target = '~/.cache/wallust/generated/qt.conf' }
 hypr = { template = 'hypr-color.lua', target = '~/.cache/wallust/generated/hypr.lua' }
 nvim = { template = 'nvim.lua', target = '~/.cache/wallust/generated/nvim.lua' }
+tmux = { template = "tmux.conf", target = "~/.cache/wallust/generated/tmux-colors.conf" }
 
 [hooks]
 # Run commands when wallust is invoked. Useful to avoid scripting.
 #wallpaper = """swww img "$(find ~/Media/Pictures/Wallpapers -iregex '.*.\\(jpg\\|jpeg\\|png\\|gif\\)' -type f | shuf -n 1)" """
 mako = "makoctl reload"
-gtk3 = """killall waybar; hyprctl dispatch "hl.dsp.exec_cmd('sleep 4;waybar -c $HOME/.config/waybar/bottomBar.jsonc -s $HOME/.config/waybar/bottom_bar.css')""""
+gtk3 = """hyprctl dispatch "hl.dsp.exec_cmd('$HOME/.local/bin/waybar-show.sh')" """

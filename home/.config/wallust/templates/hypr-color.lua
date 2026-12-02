@@ -76,12 +76,12 @@ local function rgba(hex, alpha)
 end
 
 Colors.hypr = {
-  active_border   = rgba(palette.color4, "CC"),
+  active_border   = rgba(palette.color4, "ee"),
   inactive_border = rgba(palette.foreground, "44"),
   active_glow     = rgba(palette.color4, "33"),
   inactive_glow   = rgba(palette.color4, "10"),
-  active_shadow   = "rgba(00000066)",
-  inactive_shadow = "rgba(00000040)",
+  active_shadow   = "rgba(000000e3)",
+  inactive_shadow = "rgba(00000077)",
 }
 
 -- Make colours globally accessible
