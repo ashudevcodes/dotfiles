@@ -1,15 +1,5 @@
 #!/bin/bash
 
-echo "Which setup did you want ?"
-echo "
-1. Hyprland
-2. Niri
-3. AwesomwWM
-"
-
-echo "Input a number.."
-
-
 backupConfig(){
   echo "Backup existing Configration :)"
   local folder_count=0
@@ -50,16 +40,19 @@ backupBashrc(){
 }
 
 main(){
-  if is_codespace; then
-	sudo apt update
-	sudo apt install -y eza tmux fzf cowsay foot-terminfo kitty-terminfo python3-neovim stow
+  if [ -r /etc/os-release ]; then
+    . /etc/os-release
 
-	curl -sS https://starship.rs/install.sh | sh -s -- --yes
+    if [ "$ID" = "ubuntu" ]; then
+      sudo apt update
+      sudo apt install -y eza tmux fzf cowsay foot-terminfo kitty-terminfo python3-neovim stow
 
-  fi
+      curl -sS https://starship.rs/install.sh | sh -s -- --yes
+    fi
 
-  if [ $(cat /etc/hostname) == "archlinux" ]; then
-	sudo pacman -S eza neovim tmux fzf cowsay starship stow
+    if ["$ID" = "arch"] then
+      sudo pacman -S eza neovim tmux fzf cowsay starship stow
+    fi
   fi
 
   current_dir_path="$(pwd)"
