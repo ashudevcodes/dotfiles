@@ -23,13 +23,13 @@ This is my personal Linux configuration, Hyprland was the core window manager an
 
 #### INSTALL
 ```sh
-curl https://raw.githubusercontent.com/ashudevcodes/dotfiles/refs/heads/main/install.sh | bash
+curl https://raw.githubusercontent.com/ashudevcodes/dev/refs/heads/main/install.sh | bash
 
 ```
 #or
 ```sh
-git clone --depth 1 https://github.com/ashudevcodes/dotfiles.git \
-        cd dotfiles \
+git clone --depth 1 https://github.com/ashudevcodes/dev.git \
+        cd dev \
         ./install.sh --offline
 ```
 ### The Backstory
